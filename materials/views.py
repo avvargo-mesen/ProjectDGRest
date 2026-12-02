@@ -20,7 +20,7 @@ class CourseViewSet(viewsets.ModelViewSet):
          if self.action in ['create']:
              self.permission_classes = [IsAuthenticated, ~IsModer]
          elif self.action in ['destroy']:
-             self.permission_classes = [IsAuthenticated, ~IsModer, IsOwner]
+             self.permission_classes = [IsAuthenticated, IsOwner]
          elif self.action in ['retrieve', 'update', 'partial_update']:
             self.permission_classes = [IsAuthenticated,  IsModer | IsOwner]
          elif self.action in ['list']:
@@ -67,7 +67,8 @@ class LessonUpdateAPIView(generics.UpdateAPIView):
 
 class LessonDestroyAPIView(generics.DestroyAPIView):
     queryset = Lesson.objects.all()
-    permission_classes = [IsAuthenticated, ~IsModer, IsOwner]
+    permission_classes = [IsAuthenticated, IsOwner]
+    serializer_class = LessonSerializer
 
 class SubscriptionAPIView(APIView):
     permission_classes = [IsAuthenticated]
