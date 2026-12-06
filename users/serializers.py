@@ -7,6 +7,7 @@ class PaymentsSerializer(ModelSerializer):
     class Meta:
         model = Payments
         fields = '__all__'
+        read_only_fields = ('user', 'session_id', 'link')
 
 class UserSerializer(ModelSerializer):
 

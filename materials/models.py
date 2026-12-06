@@ -9,6 +9,7 @@ class Course(models.Model):
     image = models.ImageField(upload_to="users/course_images/", verbose_name="Картинка", help_text='Загрузите картинку',
                                blank=True, null=True)
     owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, null=True, blank=True, verbose_name="Владелец",)
+    price = models.PositiveIntegerField(default=1000, verbose_name="Цена")
 
     def __str__(self):
         return self.name

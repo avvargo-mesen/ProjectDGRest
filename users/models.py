@@ -30,6 +30,8 @@ class Payments(models.Model):
     payment_lesson = models.ForeignKey(Lesson, on_delete=models.CASCADE, verbose_name="Оплаченный урок", blank=True, null=True)
     sum = models.PositiveIntegerField()
     payment_way = models.CharField(max_length=20,choices=PAYMENT_METHOD_CHOICES)
+    session_id = models.CharField(max_length=255, verbose_name="ID сессии", blank=True, null=True)
+    link = models.TextField(verbose_name="Ссылка на оплату", blank=True, null=True)
 
     def __str__(self):
         return str(self.payment_date)
