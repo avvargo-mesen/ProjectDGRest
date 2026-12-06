@@ -8,6 +8,8 @@ from rest_framework.views import APIView
 from rest_framework.response import Response
 from django.shortcuts import get_object_or_404
 from materials.paginators import MaterialsPaginator
+from drf_yasg.utils import swagger_auto_schema
+from drf_yasg import openapi
 
 # Create your views here.
 
@@ -73,6 +75,22 @@ class LessonDestroyAPIView(generics.DestroyAPIView):
 class SubscriptionAPIView(APIView):
     permission_classes = [IsAuthenticated]
 
+    @swagger_auto_schema(
+        request_body=openapi.Schema(
+            type=openapi.TYPE_OBJECT,
+            required=['course_id'],
+            properties={
+                'course_id': openapi.Schema(
+                    type=openapi.TYPE_INTEGER,
+                    description='ID курса',
+                    example=1
+                ),
+            },
+        ),
+        responses={
+            200: openapi.Response('Подписка добавлена или удалена'),
+            404: openapi.Response('Курс не найден'),
+        })
     def post(self, request, *args, **kwargs):
         user = request.user
         course_id = request.data.get('course_id')
