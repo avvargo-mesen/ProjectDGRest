@@ -1,10 +1,15 @@
-from rest_framework import generics
+from rest_framework import generics, status
 from rest_framework.filters import OrderingFilter
 from django_filters.rest_framework import DjangoFilterBackend
 from users.models import Payments, User
 from users.serializers import PaymentsSerializer, UserSerializer
 from rest_framework.permissions import AllowAny
-from users.services import create_stripe_product, create_stripe_price, create_stripe_session
+from users.services import create_stripe_product, create_stripe_price, create_stripe_session, get_stripe_session_status
+from django.shortcuts import get_object_or_404
+from rest_framework.views import APIView
+from rest_framework.response import Response
+from drf_yasg.utils import swagger_auto_schema
+from drf_yasg import openapi
 
 # Create your views here.
 
@@ -33,6 +38,26 @@ class PaymentsCreateAPIView(generics.CreateAPIView):
         payment.session_id = session_id
         payment.link = payment_link
         payment.save()
+
+class PaymentsStatusAPIView(APIView):
+
+    @swagger_auto_schema(
+        operation_description="Проверка статуса платежа",
+        responses={
+            200: openapi.Response('Статус платежа успешно получен и обновлен'),
+            400: openapi.Response('Ошибка Stripe или отсутствует ID сессии'),
+            404: openapi.Response('Платеж  не найден'),
+        })
+
+    def get(self, request, pk):
+        payment = get_object_or_404(Payments,pk=pk)
+        session_id = payment.session_id
+        if not session_id:
+            return  Response({"error": "Нет сессии Stripe"}, status=status.HTTP_400_BAD_REQUEST)
+        status_new = get_stripe_session_status(session_id)
+        payment.status = status_new
+        payment.save()
+        return Response({'ID платежа': payment.id, 'ID сессии': session_id, 'новый статус': payment.status}, status=status.HTTP_200_OK)
 
 
 class UserCreateAPIView(generics.CreateAPIView):

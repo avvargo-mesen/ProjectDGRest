@@ -32,6 +32,7 @@ class Payments(models.Model):
     payment_way = models.CharField(max_length=20,choices=PAYMENT_METHOD_CHOICES)
     session_id = models.CharField(max_length=255, verbose_name="ID сессии", blank=True, null=True)
     link = models.TextField(verbose_name="Ссылка на оплату", blank=True, null=True)
+    status = models.CharField(max_length=50,default="unpaid", verbose_name="Статус оплаты")
 
     def __str__(self):
         return str(self.payment_date)
