@@ -1,5 +1,5 @@
 from django.urls import path
-from users.views import PaymentsListView, UserCreateAPIView, UserListAPIView, UserRetrieveAPIView, UserUpdateAPIView, UserDestroyAPIView
+from users.views import PaymentsListView, UserCreateAPIView, UserListAPIView, UserRetrieveAPIView, UserUpdateAPIView, UserDestroyAPIView, PaymentsCreateAPIView, PaymentsStatusAPIView
 from rest_framework_simplejwt.views import (
     TokenObtainPairView,
     TokenRefreshView,
@@ -16,5 +16,6 @@ urlpatterns = [
     path('<int:pk>/', UserRetrieveAPIView.as_view(), name='user_detail'),
     path('update/<int:pk>/', UserUpdateAPIView.as_view(), name='user_update'),
     path('delete/<int:pk>/', UserDestroyAPIView.as_view(), name='user_delete'),
-
+    path("payments/create/", PaymentsCreateAPIView.as_view(), name='paymentsCreate'),
+    path('payments/<int:pk>/status/', PaymentsStatusAPIView.as_view(), name='payment_status'),
 ]
