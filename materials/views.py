@@ -10,6 +10,7 @@ from django.shortcuts import get_object_or_404
 from materials.paginators import MaterialsPaginator
 from drf_yasg.utils import swagger_auto_schema
 from drf_yasg import openapi
+from materials.tasks import send_course_update_email
 
 # Create your views here.
 
@@ -31,6 +32,10 @@ class CourseViewSet(viewsets.ModelViewSet):
 
     def perform_create(self, serializer):
         serializer.save(owner=self.request.user)
+
+    def perform_update(self, serializer):
+        course = serializer.save()
+        send_course_update_email.delay(course.id)
 
     def get_queryset(self):
         if self.request.user.groups.filter(name='moders').exists():
