@@ -10,6 +10,7 @@ class Course(models.Model):
                                blank=True, null=True)
     owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, null=True, blank=True, verbose_name="Владелец",)
     price = models.PositiveIntegerField(default=1000, verbose_name="Цена")
+    updated_at = models.DateTimeField(auto_now=True)
 
     def __str__(self):
         return self.name
