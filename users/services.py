@@ -4,13 +4,13 @@ from rest_framework.exceptions import ValidationError
 
 stripe.api_key = settings.STRIPE_API_KEY
 
+
 def create_stripe_product(product_name):
     try:
         product = stripe.Product.create(name=product_name)
         return product.id
     except stripe.error.StripeError as e:
         raise ValidationError(f"Ошибка Stripe: {str(e)}")
-
 
 
 def create_stripe_price(amount, product_id):
@@ -21,11 +21,10 @@ def create_stripe_price(amount, product_id):
         raise ValidationError(f"Ошибка Stripe: {str(e)}")
 
 
-
-
 def create_stripe_session(price_id):
     try:
-        session = stripe.checkout.Session.create(success_url="http://localhost:8000/swagger/", line_items=[{"price": price_id, "quantity": 1}],mode="payment")
+        session = stripe.checkout.Session.create(success_url="http://localhost:8000/swagger/",
+                                                 line_items=[{"price": price_id, "quantity": 1}], mode="payment")
         return session.id, session.url
     except stripe.error.StripeError as e:
         raise ValidationError(f"Ошибка Stripe: {str(e)}")

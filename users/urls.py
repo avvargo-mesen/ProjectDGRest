@@ -1,5 +1,6 @@
 from django.urls import path
-from users.views import PaymentsListView, UserCreateAPIView, UserListAPIView, UserRetrieveAPIView, UserUpdateAPIView, UserDestroyAPIView, PaymentsCreateAPIView, PaymentsStatusAPIView
+from users.views import PaymentsListView, UserCreateAPIView, UserListAPIView, UserRetrieveAPIView, UserUpdateAPIView, \
+    UserDestroyAPIView, PaymentsCreateAPIView, PaymentsStatusAPIView
 from rest_framework_simplejwt.views import (
     TokenObtainPairView,
     TokenRefreshView,
