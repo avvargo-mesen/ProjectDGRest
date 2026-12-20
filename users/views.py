@@ -11,6 +11,7 @@ from rest_framework.response import Response
 from drf_yasg.utils import swagger_auto_schema
 from drf_yasg import openapi
 
+
 # Create your views here.
 
 class PaymentsListView(generics.ListAPIView):
@@ -18,7 +19,8 @@ class PaymentsListView(generics.ListAPIView):
     serializer_class = PaymentsSerializer
     filter_backends = [DjangoFilterBackend, OrderingFilter]
     filterset_fields = ['payment_course', 'payment_lesson', 'payment_way']
-    ordering_fields = ['payment_date',]
+    ordering_fields = ['payment_date', ]
+
 
 class PaymentsCreateAPIView(generics.CreateAPIView):
     serializer_class = PaymentsSerializer
@@ -39,6 +41,7 @@ class PaymentsCreateAPIView(generics.CreateAPIView):
         payment.link = payment_link
         payment.save()
 
+
 class PaymentsStatusAPIView(APIView):
 
     @swagger_auto_schema(
@@ -48,16 +51,16 @@ class PaymentsStatusAPIView(APIView):
             400: openapi.Response('Ошибка Stripe или отсутствует ID сессии'),
             404: openapi.Response('Платеж  не найден'),
         })
-
     def get(self, request, pk):
-        payment = get_object_or_404(Payments,pk=pk)
+        payment = get_object_or_404(Payments, pk=pk)
         session_id = payment.session_id
         if not session_id:
-            return  Response({"error": "Нет сессии Stripe"}, status=status.HTTP_400_BAD_REQUEST)
+            return Response({"error": "Нет сессии Stripe"}, status=status.HTTP_400_BAD_REQUEST)
         status_new = get_stripe_session_status(session_id)
         payment.status = status_new
         payment.save()
-        return Response({'ID платежа': payment.id, 'ID сессии': session_id, 'новый статус': payment.status}, status=status.HTTP_200_OK)
+        return Response({'ID платежа': payment.id, 'ID сессии': session_id, 'новый статус': payment.status},
+                        status=status.HTTP_200_OK)
 
 
 class UserCreateAPIView(generics.CreateAPIView):
@@ -65,23 +68,22 @@ class UserCreateAPIView(generics.CreateAPIView):
     serializer_class = UserSerializer
     permission_classes = [AllowAny]
 
+
 class UserListAPIView(generics.ListAPIView):
     queryset = User.objects.all()
     serializer_class = UserSerializer
+
 
 class UserRetrieveAPIView(generics.RetrieveAPIView):
     queryset = User.objects.all()
     serializer_class = UserSerializer
 
+
 class UserUpdateAPIView(generics.UpdateAPIView):
     queryset = User.objects.all()
     serializer_class = UserSerializer
 
+
 class UserDestroyAPIView(generics.DestroyAPIView):
     queryset = User.objects.all()
     serializer_class = UserSerializer
-
-
-
-
-

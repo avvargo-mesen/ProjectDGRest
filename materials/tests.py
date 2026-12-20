@@ -1,11 +1,10 @@
-from django.test import TestCase
-
 from django.contrib.auth.models import Group
 from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APITestCase
-from  materials.models import Course, Lesson, Subscription
-from  users.models import User
+from materials.models import Course, Lesson
+from users.models import User
+
 
 # Create your tests here.
 
