@@ -4,6 +4,7 @@ on: [push, pull_request]
 
 jobs:
   lint:
+    needs: test
     runs-on: ubuntu-latest
 
     steps:
@@ -25,7 +26,6 @@ jobs:
 
 
   test:
-    needs: lint
     runs-on: ubuntu-latest
     services:
       postgres:
@@ -74,7 +74,7 @@ jobs:
       run: python manage.py test
 
   build:
-    needs: test
+    needs: lint
     runs-on: ubuntu-latest
 
     steps:
